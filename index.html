@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ひとこと SNS</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- auth screen -->
+    <div id="screen-auth" class="screen">
+      <div class="auth-box">
+        <h1 class="logo">𝕏風 SNS</h1>
+        <p class="tagline">いまどうしてる？</p>
+
+        <div class="tab-row">
+          <button class="tab-btn active" data-tab="login">ログイン</button>
+          <button class="tab-btn" data-tab="signup">新規登録</button>
+        </div>
+
+        <form id="form-login" class="auth-form">
+          <input type="email" id="login-email" placeholder="メールアドレス" required />
+          <input type="password" id="login-password" placeholder="パスワード" required />
+          <button type="submit" class="btn-primary">ログイン</button>
+          <p id="login-error" class="form-error"></p>
+        </form>
+
+        <form id="form-signup" class="auth-form hidden">
+          <input type="text" id="signup-username" placeholder="ユーザー名（英数字）" required />
+          <input type="email" id="signup-email" placeholder="メールアドレス" required />
+          <input type="password" id="signup-password" placeholder="パスワード（6文字以上）" required />
+          <button type="submit" class="btn-primary">登録する</button>
+          <p id="signup-error" class="form-error"></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- timeline screen -->
+    <div id="screen-timeline" class="screen hidden">
+      <header class="top-bar">
+        <span class="top-logo">𝕏風 SNS</span>
+        <div class="top-right">
+          <span id="header-username" class="header-uname"></span>
+          <button id="btn-logout" class="btn-ghost">ログアウト</button>
+        </div>
+      </header>
+
+      <main class="timeline-wrap">
+        <div class="post-box">
+          <textarea id="post-content" placeholder="いまどうしてる？" maxlength="140"></textarea>
+          <div class="post-footer">
+            <span id="char-count" class="char-count">140</span>
+            <button id="btn-post" class="btn-primary">投稿</button>
+          </div>
+          <p id="post-error" class="form-error"></p>
+        </div>
+
+        <div id="timeline" class="timeline">
+          <div class="loading">読み込み中…</div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
